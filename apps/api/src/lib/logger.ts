@@ -41,5 +41,7 @@ const format =
 export const logger = winston.createLogger({
   level: ENV.LOG_LEVEL,
   format,
+  // https://github.com/typescript-eslint/typescript-eslint/issues/13234
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
   transports: [new winston.transports.Console()],
 });
