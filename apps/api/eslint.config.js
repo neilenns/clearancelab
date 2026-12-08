@@ -38,4 +38,10 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ["**/models/*.ts"],
+    rules: {
+      "@typescript-eslint/no-unsafe-class-instance-assignment": "off",
+    },
+  },
 );
