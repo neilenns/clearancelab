@@ -31,12 +31,16 @@ jobs:
           turbo_team: ${{ vars.TURBO_TEAM }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
+      # This is still using watchtower instead of Portainer. For some reason
+      # the Portainer webhook only works for dev, not for prod.
+      # https://github.com/portainer/portainer/issues/11048
       - name: Deploy image
         run: |
-          curl -X POST "${{ vars.PORTAINER_WEBHOOK_URL}}" \
+          curl -X POST "${{ vars.WATCHTOWER_WEBHOOK_URL}}" \
           --fail-with-body \
-          -H "CF-Access-Client-Id: ${{ secrets.PORTAINER_CF_ACCESS_CLIENT_ID }}" \
-          -H "CF-Access-Client-Secret: ${{ secrets.PORTAINER_CF_ACCESS_CLIENT_SECRET }}"
+          -H "Authorization: Bearer ${{ secrets.WATCHTOWER_API_KEY }}" \
+          -H "CF-Access-Client-Id: ${{ vars.CF_ACCESS_CLIENT_ID }}" \
+          -H "CF-Access-Client-Secret: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}"
 
   cloudflare:
     name: Deploy to Cloudflare
